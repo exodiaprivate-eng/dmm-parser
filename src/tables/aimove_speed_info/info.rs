@@ -43,6 +43,10 @@ py_binary_struct! {
         pub acc_count: u8,
         pub dcc_count: u8,
         pub rotate_to_target_sync_with_ik: u8,
+        // 2.07.00: `_useAccPreventDistance`, `_useAccPreventTime` (oracle idx 21-22), +2 B per slot. The two
+        // floats above are `_accPreventValueAfterCurve_min/_max` in 2.07 (was ...DistanceAfterCurve); names kept.
+        pub use_acc_prevent_distance: u8,
+        pub use_acc_prevent_time: u8,
     }
 }
 py_binary_struct! {

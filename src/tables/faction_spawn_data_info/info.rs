@@ -98,12 +98,14 @@ py_binary_struct! {
         pub spawn_group_type: u8,
         pub formation_info: u32,
         pub character_spawn_list: CArray<PatrolNestedElement>,
-        pub condition: u32,
+        // 2.07.00: an INLINE condition now, not a ConditionKey (same name; the oracle cannot see it).
+        pub condition: crate::binary::optional_game_condition::InlineCondition,
         pub move_type_share_value_hash: u32,
         pub is_platform_party: u8,
         pub is_party_same_team: u8,
         pub spawn_offset: [f32; 3],
-        pub spawn_option_tag_list: CArray<PatrolNamedElement<'a>>,
+        // 2.07.00: each option tag's value is an INLINE condition now (was a u32 key).
+        pub spawn_option_tag_list: CArray<PatrolOptionTag<'a>>,
     }
 }
 
@@ -126,6 +128,15 @@ py_binary_struct! {
         pub spawn_distance_type: u8,
         pub party_data_list: CArray<PatrolPartyData<'a>>,
         pub occupy_spline: u8,
+    }
+}
+
+py_binary_struct! {
+    /// 2.07.00: a party's spawn option tag ("SetNPCNeutral" on the DLC parties): name, then an
+    /// inline condition where 2.06 held a u32 (-3 B per tag with none).
+    pub struct PatrolOptionTag<'a> {
+        pub name: CString<'a>,
+        pub key_hash: crate::binary::optional_game_condition::InlineCondition,
     }
 }
 
@@ -153,7 +164,9 @@ py_binary_struct! {
     pub struct GimmickElement<'a> {
         pub name: CString<'a>,
         pub field_a: u16,
-        pub field_b: u32,
+        // 2.07.00: `_condition` is an INLINE condition now, not a ConditionKey (same name, so the
+        // field oracle cannot see it): -3 B per element with none.
+        pub field_b: crate::binary::optional_game_condition::InlineCondition,
     }
 }
 
@@ -170,7 +183,8 @@ py_binary_struct! {
     /// sequencer list as absent — a 28-byte shortfall. Confirmed via the Mac
     /// FactionScheduleSpawnData reader.
     pub struct FactionScheduleSpawnData {
-        pub condition: u32,
+        // 2.07.00: an INLINE condition now, not a ConditionKey (same name; the oracle cannot see it).
+        pub condition: crate::binary::optional_game_condition::InlineCondition,
         pub character_group_info: u16,
     }
 }

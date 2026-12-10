@@ -242,6 +242,8 @@ pub struct QuestInfo<'a> {
     pub stage_icon_path: u32,
     pub stage_text_icon_path: u32,
     pub stage_image_path: u32,
+    /// 2.07.00: `_contentGroupImagePath` (oracle idx 10, after `_stageImagePath`), StringInfoKey.
+    pub content_group_image_path: u32,
     pub playable_mission_count: u32,
     pub playable_stage_count: u32,
     pub game_start_stage: u32,
@@ -326,6 +328,7 @@ impl<'a> QuestInfo<'a> {
         let quest_type = u8::read_from(data, offset)?;
         let quest_category = u8::read_from(data, offset)?;
         let stage_image_path = u32::read_from(data, offset)?;
+        let content_group_image_path = u32::read_from(data, offset)?;
         let quest_group_info = u16::read_from(data, offset)?;
         let npc_dialog_must_condition = u32::read_from(data, offset)?;
         let faction_info = u32::read_from(data, offset)?;
@@ -386,6 +389,7 @@ impl<'a> QuestInfo<'a> {
             stage_icon_path,
             stage_text_icon_path,
             stage_image_path,
+            content_group_image_path,
             playable_mission_count,
             playable_stage_count,
             game_start_stage,
@@ -422,6 +426,7 @@ impl<'a> QuestInfo<'a> {
         let quest_type = track_read_field::<u8>(data, offset, path, ranges, "quest_type", "u8")?;
         let quest_category = track_read_field::<u8>(data, offset, path, ranges, "quest_category", "u8")?;
         let stage_image_path = track_read_field::<u32>(data, offset, path, ranges, "stage_image_path", "u32")?;
+        let content_group_image_path = track_read_field::<u32>(data, offset, path, ranges, "content_group_image_path", "u32")?;
         let quest_group_info = track_read_field::<u16>(data, offset, path, ranges, "quest_group_info", "u16")?;
         let npc_dialog_must_condition = track_read_field::<u32>(data, offset, path, ranges, "npc_dialog_must_condition", "u32")?;
         let faction_info = track_read_field::<u32>(data, offset, path, ranges, "faction_info", "u32")?;
@@ -462,7 +467,7 @@ impl<'a> QuestInfo<'a> {
             branch_data, global_game_event_info, start_player_list, branch_data_list,
             executor_quest_list, gauge_list, mission_list, stage_list,
             start_mission, start_stage, stage_icon_path, stage_text_icon_path,
-            stage_image_path, playable_mission_count, playable_stage_count,
+            stage_image_path, content_group_image_path, playable_mission_count, playable_stage_count,
             game_start_stage, game_start_sub_timeline, memo,
             quest_dialog_filter_data_list,
             dialog_must_mission_info_list, npc_dialog_must_condition,
@@ -481,6 +486,7 @@ impl<'a> QuestInfo<'a> {
         self.quest_type.write_to(w)?;
         self.quest_category.write_to(w)?;
         self.stage_image_path.write_to(w)?;
+        self.content_group_image_path.write_to(w)?;
         self.quest_group_info.write_to(w)?;
         self.npc_dialog_must_condition.write_to(w)?;
         self.faction_info.write_to(w)?;
@@ -540,6 +546,7 @@ impl<'a> QuestInfo<'a> {
         m.insert("stage_icon_path".to_string(), self.stage_icon_path.to_json_value());
         m.insert("stage_text_icon_path".to_string(), self.stage_text_icon_path.to_json_value());
         m.insert("stage_image_path".to_string(), self.stage_image_path.to_json_value());
+        m.insert("content_group_image_path".to_string(), self.content_group_image_path.to_json_value());
         m.insert("playable_mission_count".to_string(), self.playable_mission_count.to_json_value());
         m.insert("playable_stage_count".to_string(), self.playable_stage_count.to_json_value());
         m.insert("game_start_stage".to_string(), self.game_start_stage.to_json_value());
@@ -570,6 +577,8 @@ impl<'a> QuestInfo<'a> {
         <u8 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "quest_type")?)?;
         <u8 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "quest_category")?)?;
         <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "stage_image_path")?)?;
+        // absent in JSON written for an older game: 0
+        <u32 as WriteJsonValue>::write_from_json(w, obj.get("content_group_image_path").unwrap_or(&Value::from(0u32)))?;
         <u16 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "quest_group_info")?)?;
         <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "npc_dialog_must_condition")?)?;
         <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "faction_info")?)?;

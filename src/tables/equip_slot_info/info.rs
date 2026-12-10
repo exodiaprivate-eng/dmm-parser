@@ -130,6 +130,8 @@ pub struct EquipInfoData {
     pub tail_byte_10: u8,
     /// 2.04.00: `_equipSaveType`, one byte appended (Mac sub_10206A2D4 / sub_1019151F0).
     pub equip_save_type_204: u8,
+    /// 2.07.00: `_changeableEquipSlot`, one byte appended after `_equipSaveType` (oracle EquipInfoData idx 21).
+    pub changeable_equip_slot_207: u8,
 }
 
 impl<'a> BinaryRead<'a> for EquipInfoData {
@@ -162,6 +164,7 @@ impl<'a> BinaryRead<'a> for EquipInfoData {
         let tail_byte_9 = u8::read_from(data, offset)?;
         let tail_byte_10 = u8::read_from(data, offset)?;
         let equip_save_type_204 = u8::read_from(data, offset)?;
+        let changeable_equip_slot_207 = u8::read_from(data, offset)?;
         Ok(Self {
             etl_hashes, name_hash, slot_index,
             field_u64, name_hash_2, fields_u32, complex_u8, complex_u64,
@@ -171,6 +174,7 @@ impl<'a> BinaryRead<'a> for EquipInfoData {
             dyeing_field_a_113, dyeing_field_b_113, is_hide_equip_in_dyeing_process_113,
             tail_byte_6, tail_byte_7, tail_byte_8, tail_byte_9, tail_byte_10,
             equip_save_type_204,
+            changeable_equip_slot_207,
         })
     }
 }
@@ -197,6 +201,7 @@ impl BinaryWrite for EquipInfoData {
         self.tail_byte_9.write_to(w)?;
         self.tail_byte_10.write_to(w)?;
         self.equip_save_type_204.write_to(w)?;
+        self.changeable_equip_slot_207.write_to(w)?;
         Ok(())
     }
 }
@@ -224,6 +229,7 @@ impl ToJsonValue for EquipInfoData {
             "tail_byte_9": self.tail_byte_9,
             "tail_byte_10": self.tail_byte_10,
             "equip_save_type_204": self.equip_save_type_204,
+            "changeable_equip_slot_207": self.changeable_equip_slot_207,
         })
     }
 }
@@ -253,6 +259,7 @@ impl WriteJsonValue for EquipInfoData {
         <u8 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "tail_byte_10")?)?;
         // Null-tolerant: new in 2.04.00, absent from older mods.
         <u8 as WriteJsonValue>::write_from_json(w, obj.get("equip_save_type_204").unwrap_or(&Value::Null))?;
+        <u8 as WriteJsonValue>::write_from_json(w, obj.get("changeable_equip_slot_207").unwrap_or(&Value::Null))?;
         Ok(())
     }
 }

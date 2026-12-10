@@ -74,7 +74,9 @@ use std::io::{self, Write};
 
 py_binary_struct! {
     pub struct BaseUseDataElem {
-        pub key_lookup: u32,
+        // 2.07.00: a ConditionInfo key no more, an INLINE condition (same name; the oracle cannot see
+        // it). On 2.06 it held keys like 1000132; 2.07 writes the condition itself.
+        pub key_lookup: crate::binary::optional_game_condition::InlineCondition,
         pub flag: u8,
         // game v16: the `label` LocalizableString was REMOVED, 22 -> 9 wire bytes.
         // Byte-decisive on a disc-0 record with count==1: the element+payload run

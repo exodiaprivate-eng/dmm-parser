@@ -28,6 +28,7 @@ py_binary_struct! {
         pub move_acc: f32,
         pub move_deacc: f32,
         pub move_acc_auto: f32,          // 2.04.00: `_moveAccAuto` (Mac reader sub_10205D454)
+        pub move_dcc_auto: f32,          // 2.07.00: `_moveDccAuto` (oracle idx 5): +4 B per level, +24 on the *Level records
         pub inertia_brake_min_threshold: f32,
         pub inertia_brake_max_threshold: f32,
         pub inertia_brake_strength: f32,

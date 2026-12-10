@@ -399,16 +399,38 @@ pub fn resolver_from_conditioninfo(
     Ok(std::sync::Arc::new(move |k: u32| map.0.get(&k).or_else(|| map.1.get(&k)).cloned()))
 }
 
-/// Parse the map file `condition_map_206_from_old.py` writes (`{"map": {"<key>": "hex:.."}}`).
+/// Re-encode an inline condition stored in game 2.06 numbering (ConditionData tags 89..=502 one
+/// lower than 2.07's, see `condition_data::upgrade_206_tag`) for game 2.07.
+pub fn upgrade_206_inline(bytes: &[u8]) -> io::Result<InlineCondition> {
+    use crate::binary::variants::condition_data::READ_206_NUMBERING;
+    READ_206_NUMBERING.with(|c| c.set(true));
+    let mut off = 0;
+    let read = OptionalGameCondition::read_from(bytes, &mut off);
+    READ_206_NUMBERING.with(|c| c.set(false));
+    let c = read?;
+    if off != bytes.len() {
+        return Err(io::Error::new(io::ErrorKind::InvalidData,
+            format!("2.06 inline condition: read {off} of {} bytes", bytes.len())));
+    }
+    let mut w = Vec::with_capacity(bytes.len());
+    c.write_to(&mut w)?;
+    Ok(InlineCondition { bytes: w })
+}
+
+/// Parse a removed-key map file (`{"map": {"<key>": "hex:.."}}`). Its values are in the numbering
+/// of the game it names in `"numbering"`; a map without one (`condition_map_206.json`) is in 2.06
+/// numbering and is upgraded to 2.07's here.
 pub fn removed_condition_map_from_json(v: &Value) -> io::Result<std::collections::HashMap<u32, InlineCondition>> {
     let m = v.get("map").and_then(|m| m.as_object())
         .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "condition map: no \"map\" object"))?;
+    let numbered_207 = v.get("numbering").and_then(|n| n.as_str()).is_some_and(|n| n.starts_with("2.07"));
     let mut out = std::collections::HashMap::with_capacity(m.len());
     for (k, h) in m {
         let key: u32 = k.parse().map_err(|_| io::Error::new(io::ErrorKind::InvalidData, format!("condition map key {k}")))?;
         let mut w = Vec::new();
         <InlineCondition as WriteJsonValue>::write_from_json(&mut w, h)?;
-        out.insert(key, InlineCondition { bytes: w });
+        let c = if numbered_207 || w == [0] { InlineCondition { bytes: w } } else { upgrade_206_inline(&w)? };
+        out.insert(key, c);
     }
     Ok(out)
 }

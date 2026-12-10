@@ -56,7 +56,8 @@ py_binary_struct! {
         pub key: u16,
         pub is_blocked: u8,
         pub placement_system_type: u8,
-        pub unlock_condition_info: u32,
+        // 2.07.00: an INLINE condition now, not a ConditionKey (same name; the oracle cannot see it).
+        pub unlock_condition_info: crate::binary::optional_game_condition::InlineCondition,
         pub usable_placement_type_flag: u32,
         pub housing_pivot_level_gimmick_scene_object_info: u32,
         pub unk_f32_112: f32,
