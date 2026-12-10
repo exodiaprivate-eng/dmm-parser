@@ -52,6 +52,7 @@ py_binary_struct! {
         pub player_sensible_reaction_type: u8,
         pub strong_buff_reaction_type: u8,
         pub buff_reaction_type: u8,
+        pub stealth_reaction_type: u8, // 2.07.00 `_stealthReactionType` (oracle idx 6)
         pub reaction_row_0: DetectReactionRow,
         pub reaction_row_1: DetectReactionRow,
         pub reaction_row_2: DetectReactionRow,

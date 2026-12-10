@@ -403,6 +403,10 @@ py_binary_struct! {
         pub right_page_texture_path: CString<'a>,
         pub left_page_related_knowledge_info: KnowledgeKey,
         pub right_page_related_knowledge_info: KnowledgeKey,
+        // 2.07.00: `_leftPageSubOpacityCondition` / `_rightPageSubOpacityCondition` (oracle idx 4-5), inline
+        // conditions: one 0 byte each when absent, the +2 B per page on 1,557 items.
+        pub left_page_sub_opacity_condition: crate::binary::optional_game_condition::InlineCondition,
+        pub right_page_sub_opacity_condition: crate::binary::optional_game_condition::InlineCondition,
         // 2.05.01: `_uiTextureRotationType` (PageData oracle idx 4), with the hotfix's "examine from the inventory".
         pub ui_texture_rotation_type: u8,
     }

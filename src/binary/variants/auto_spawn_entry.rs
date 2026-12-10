@@ -48,11 +48,17 @@ py_binary_struct! {
         pub sub_spawn_reason: u32,  // 1.18 `_subSpawnReason`
         pub flag_a: u8,
         pub flag_b: u8,
+        // 2.07.00: `_zoneSpawnPositionType`, `_roadGroupType` (oracle idx 8-9, after the counts), 1 B each
+        // (terrain bytes: 01 05 between subCharacterCount and zoneTag).
+        pub zone_spawn_position_type: u8,
+        pub road_group_type: u8,
         // 2.04.00 (Mac reader sub_10206C718): two zone fields after the counts.
         pub zone_tag: u32,
         pub sub_zone_tag_hash: u32,
         // 2.06.00: `_spawnActionPointTagHash` (oracle AutoSpawnCharacterData idx 10, last), 4 bytes.
         pub spawn_action_point_tag_hash: u32,
+        // 2.07.00: `_useSpawnGroupType` (oracle idx 13, last), 1 B.
+        pub use_spawn_group_type: u8,
     }
 }
 
@@ -76,6 +82,8 @@ py_binary_struct! {
         // 0x33: the new 00 sits between the spline_list count and inner_list's count.
         pub auto_spawn_group_type: u8,
         pub inner_list: CArray<PoolSplineInnerEntry>,
+        // 2.07.00: `_platformMemberSpawnList` (oracle idx 2, after `_characterSpawnList`): +4 B (count) everywhere.
+        pub platform_member_spawn_list: CArray<PoolSplineInnerEntry>,
         // 2.04.00 (Mac reader sub_10206CC34): the four 1.16 water floats moved into this list,
         // each entry with its own spawnPercent (Mac element reader sub_10206CB3C).
         pub water_spawn_list: CArray<AutoSpawnWaterData>,
@@ -86,7 +94,7 @@ py_binary_struct! {
         pub raw_e: u32,        // u32 wire → hash → u16 mem (qword_D9F8)
         pub raw_f: u32,        // raw u32 at mem +28
         pub raw_g: u32,        // raw u32 at mem +32
-        pub raw_h: u32,        // raw u32 at mem +36
+        // 2.07.00: raw_h (`_subZoneTagHash`, oracle 2.06 AutoSpawnGroupData idx 10) REMOVED.
         pub raw_i: u32,        // raw u32 at mem +40
         // 1.16.00: +16 bytes per element — four new floats. This is the binary's
         // `AutoSpawnPartyData` and its field list gained _minWaterDepth /

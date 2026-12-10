@@ -205,6 +205,9 @@ py_binary_struct! {
         pub on_preemption_success_ai_event_key: u32,
         // 2.06.00: `_dialogSetInfo` REMOVED (DialogSetInfo is gone as a table).
         pub interaction_name: LocalizableString<'a>,
+        // 2.07.00: `_interactionNamePostFix` and `_interactionNameWithOutPostFix` (oracle idx 33-34).
+        pub interaction_name_post_fix: LocalizableString<'a>,
+        pub interaction_name_without_post_fix: LocalizableString<'a>,
         pub interaction_pivot_list: CArray<InteractionPivotData<'a>>,
         pub cond_data_list: ConditionPairCArray<'a>, // _interactionConditionDataList
         pub interaction_name_selection_data_list: CArray<COptional<InteractionNameSelectionData<'a>>>,

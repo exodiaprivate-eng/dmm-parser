@@ -70,6 +70,8 @@ py_binary_struct! {
         pub string_info: u32,
         // ref -> gimmickinfo
         pub gimmick_info: u32,
+        // 2.07.00: `_dyeingColorPalleteInfo` (oracle idx 14, after `_gimmickInfo`), the new DyeingColorPalleteInfo key, 2 B.
+        pub dyeing_color_pallete_info: u16,
         // one non-zero value (18789) on 2.04.03
         pub unk_u16_20: u16,
         // ref, both ways -> housingobjectgroupinfo (the group lists this object);
@@ -95,6 +97,8 @@ py_binary_struct! {
         pub unk_u32_t2: u32,
         pub unk_u32_t3: u32,
         pub unk_path_2: CString<'a>,
+        // 2.07.00: `_wallpaperPhysicsMaterialName` (oracle idx 29, after `_wallpaperResourcePath`), 4 B.
+        pub wallpaper_physics_material_name: CString<'a>, // a CString: "stone" on the DLC wallpapers
         pub unk_path_3: CString<'a>,
         pub unk_u32_t4: u32,
         pub unk_u32_t5: u32,

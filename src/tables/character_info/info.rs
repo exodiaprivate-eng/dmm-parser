@@ -1293,6 +1293,7 @@ pabgh_typed_blob_table! {
         pub ui_icon_path: u32,
         pub f42: u16,                                        // _playerIndex
         pub f40: u32,                                        // _ownedMercenaryCharacterInfo
+        pub transform_character_info: u32,                   // NEW 2.07.00 _transformCharacterInfo (oracle idx 106)
         pub f87: u32,                                        // _uiPortraitPath
         pub f88: u32,                                        // _symbolImage
         pub category: u32,
@@ -1342,6 +1343,7 @@ pabgh_typed_blob_table! {
         pub f16_cv1_char: u32,                               // _childVehicleList[1].characterInfo
         pub f16_cv1_group: u16,                              // _childVehicleList[1].characterGroupInfo
         pub f38: COptional<LocalizableString<'a>>,           // _mercenaryHireMessage
+        pub transform_condition: crate::binary::optional_game_condition::InlineCondition, // NEW 2.07.00 _transformCondition (oracle idx 153)
         pub f39: COptional<LocalizableString<'a>>,           // _displayLevelName
         pub of_origin_ally_group: u32,                       // _characterInfoOverridableFlags_Origin
         pub of_origin_detect: u16,

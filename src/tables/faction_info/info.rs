@@ -79,6 +79,8 @@ use crate::py_binary_struct;
 py_binary_struct! {
     pub struct FactionUiCardEntry {
         pub knowledge_info: u32,
+        // 2.07.00: `_contentGroupImagePath` (oracle FactionUICardData idx 1), StringInfoKey.
+        pub content_group_image_path: u32,
         pub list: CArray<u32>,
     }
 }

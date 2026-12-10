@@ -32,6 +32,13 @@ use std::path::PathBuf;
 /// up the new files without touching any env var.
 const FALLBACK_DIRS: &[&str] = &[
     // Add new entries here (newest first) after each game update
+    // GAME VERSION 2.07.00 - 2026-12-09 (Steam build 27279318, paver 0200070000000100...): ConditionData
+    // gained IsFrontVisible at disc 89 (every disc from 89 up +1) and CanPackTradeItem / IsInCollisionWorld-
+    // FilterLayer at 504-505. More ConditionInfo-key fields became inline conditions (faction spawn party /
+    // schedule / gimmick element / option tags, houseinfo unlock, itemuse base element). Field drift:
+    // characterinfo +transform_character_info +transform_condition, PageData +2 conditions, EquipInfoData,
+    // DetectReaction, FrameEventAttribute, QuestInfo, InteractionInfo, AutoSpawn*, AIMoveSpeed, HousingObject.
+    r"C:\temp\GIT\CrimsonDesertUpdates\pabgb\2026-12-10-20700-legacy",
     // GAME VERSION 2.06.00 - 2026-11-26 (Steam build 26949954, paver 0200060000000100...): record names
     // moved into the .pabgh (binary::named_index). This is the LEGACY-shape copy written by
     // tools/patchday/legacy_fixtures.py, so the table readers see the 2.05 record prelude. Real drift:

@@ -184,7 +184,7 @@ py_binary_struct! {
         pub stick_to_object_type: u8,
         pub use_remote_catch_fishing: u8,
         pub is_spawned_on_platform_key_frame: u8,
-        pub is_housing_gimmick: u8,
+        // 2.07.00: `_isHousingGimmick` REMOVED (oracle GimmickGroupInfo 72 -> 71; -1 B on 1,547 records).
         pub is_wild: u8,
         pub is_link_deco_gimmick: u8,
         pub is_attack_by_collision_dynamic: u8,
