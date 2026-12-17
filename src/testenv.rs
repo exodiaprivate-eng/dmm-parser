@@ -32,6 +32,11 @@ use std::path::PathBuf;
 /// up the new files without touching any env var.
 const FALLBACK_DIRS: &[&str] = &[
     // Add new entries here (newest first) after each game update
+    // GAME VERSION 2.07.03 - 2026-12-17 (Steam build 27471360, paver 0200070003000100..., with the 2.07.02
+    // content): some inline LocalizableStrings became 4-byte localstringinfo references: inventory's four
+    // InventoryMoveData texts and factionnode's FactionScheduleInfo.operation_name. 32 tables changed, no
+    // other layout drift (storeinfo +99 KB of new shops is content).
+    r"C:\temp\GIT\CrimsonDesertUpdates\pabgb\2026-12-17-20703-legacy",
     // GAME VERSION 2.07.00 - 2026-12-09 (Steam build 27279318, paver 0200070000000100...): ConditionData
     // gained IsFrontVisible at disc 89 (every disc from 89 up +1) and CanPackTradeItem / IsInCollisionWorld-
     // FilterLayer at 504-505. More ConditionInfo-key fields became inline conditions (faction spawn party /

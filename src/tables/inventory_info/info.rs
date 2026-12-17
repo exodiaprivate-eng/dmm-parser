@@ -138,12 +138,14 @@ pub struct InventoryMoveData<'a> {
     pub from_inventory_info: u16,
     pub to_inventory_info: u16,
     pub convert_money_item_info: u32,
-    pub key_guide_text: LocalizableString<'a>,
-    pub move_all_key_guide_text: LocalizableString<'a>,
-    pub modal_text: LocalizableString<'a>,
+    // game 2.07.03: these four are 4-byte references into localstringinfo, were inline
+    // LocalizableStrings (category + u64 index + text). The top-level UI texts did not change.
+    pub key_guide_text: u32,
+    pub move_all_key_guide_text: u32,
+    pub modal_text: u32,
     pub item_move_data_list: CArray<InventoryItemMoveData>,
     pub move_condition: OptionalGameCondition<'a>,
-    pub condition_fail_text: LocalizableString<'a>,
+    pub condition_fail_text: u32,
 }
 
 impl<'a> InventoryMoveData<'a> {
@@ -152,12 +154,12 @@ impl<'a> InventoryMoveData<'a> {
         let from_inventory_info = u16::read_from(data, offset)?;
         let to_inventory_info = u16::read_from(data, offset)?;
         let convert_money_item_info = u32::read_from(data, offset)?;
-        let key_guide_text = LocalizableString::read_from(data, offset)?;
-        let move_all_key_guide_text = LocalizableString::read_from(data, offset)?;
-        let modal_text = LocalizableString::read_from(data, offset)?;
+        let key_guide_text = u32::read_from(data, offset)?;
+        let move_all_key_guide_text = u32::read_from(data, offset)?;
+        let modal_text = u32::read_from(data, offset)?;
         let item_move_data_list = CArray::<InventoryItemMoveData>::read_from(data, offset)?;
         let move_condition = OptionalGameCondition::read_from(data, offset)?;
-        let condition_fail_text = LocalizableString::read_from(data, offset)?;
+        let condition_fail_text = u32::read_from(data, offset)?;
         Ok(Self {
             type_, from_inventory_info, to_inventory_info, convert_money_item_info,
             key_guide_text, move_all_key_guide_text, modal_text,
@@ -211,14 +213,14 @@ impl<'a> WriteJsonValue for InventoryMoveData<'a> {
         <u16 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "from_inventory_info")?)?;
         <u16 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "to_inventory_info")?)?;
         <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "convert_money_item_info")?)?;
-        <LocalizableString as WriteJsonValue>::write_from_json(w, json_get_field(obj, "key_guide_text")?)?;
-        <LocalizableString as WriteJsonValue>::write_from_json(w, json_get_field(obj, "move_all_key_guide_text")?)?;
-        <LocalizableString as WriteJsonValue>::write_from_json(w, json_get_field(obj, "modal_text")?)?;
+        <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "key_guide_text")?)?;
+        <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "move_all_key_guide_text")?)?;
+        <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "modal_text")?)?;
         <CArray<InventoryItemMoveData> as WriteJsonValue>::write_from_json(
             w, json_get_field(obj, "item_move_data_list")?,
         )?;
         OptionalGameCondition::write_from_json(w, json_get_field(obj, "move_condition")?)?;
-        <LocalizableString as WriteJsonValue>::write_from_json(w, json_get_field(obj, "condition_fail_text")?)?;
+        <u32 as WriteJsonValue>::write_from_json(w, json_get_field(obj, "condition_fail_text")?)?;
         Ok(())
     }
 }
