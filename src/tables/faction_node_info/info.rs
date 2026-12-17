@@ -517,7 +517,9 @@ py_binary_struct! {
         pub flag_b: u8,
         pub flag_c: u8,
         pub operation_key: u32,
-        pub operation_name: LocalizableString<'a>,
+        // game 2.07.03: a 4-byte reference into localstringinfo, was an inline LocalizableString
+        // (category + u64 index + text). Every one of the 939 vanilla texts left the table.
+        pub operation_name: u32,
         pub operation_group_info: u16,
         pub resource_data_list: CArray<FactionResourceData>,
         pub reward_drop_set_info: u32,                    // lookup
